@@ -1,10 +1,11 @@
 # Real-Time Gesture Recognition with MediaPipe
 
+[![CI](https://github.com/AliTajikPrjacc/RealTime-Gesture-Recognition-using-Mediapipe/actions/workflows/ci.yml/badge.svg)](https://github.com/AliTajikPrjacc/RealTime-Gesture-Recognition-using-Mediapipe/actions/workflows/ci.yml)
+
 Fine-tuning Google's MediaPipe Gesture Recognizer to recognise **21 hand gestures** live from a webcam, with a demo that maps gestures to computer audio controls.
 
 ## Key results
-- Baseline model: **83% test accuracy**
-- Two fine-tuned models: **88% test accuracy**
+Accomplished an improvement from **83% to 88% test accuracy** for 21-gesture recognition, as measured by held-out test performance, by fine-tuning MediaPipe Gesture Recognizer models and building live webcam inference.
 - Live webcam inference with MediaPipe Tasks (`LIVE_STREAM` mode) and hand-landmark tracking
 
 ## Tech stack
