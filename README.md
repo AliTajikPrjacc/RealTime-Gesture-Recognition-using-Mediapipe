@@ -1,23 +1,39 @@
+# Real-Time Gesture Recognition with MediaPipe
 
-## Description
-- This is a project that showcases finetuning a model and performing gesture recognition of 21 different gestures using Mediapipe from Google.
-- The [notebook] shows how I trained the baseline model that achieved 83% accuracy and two finetuned models that achieved 88% accuracy all on the test set.
-- The file [gesture_recognizer.py]contains the code base to put the models to use using a live webcam feed. Scroll below to the usage section.
-- The file [audio_controls.py]contains the code to control the computer's audio functions.
-- The file [hands_landmark.py] is an experimental code snippet that uses hand landmarks from Mediapipe to recognize gestures and if statement to execute a print function whenever the gesture is detected(it doesnt use a pretrained model.
-  
-## Dataset
-- The dataset is a combination of two datasets and you can get it [here](https://drive.google.com/file/d/1ILwgfolCd6Z6ar0WiDld_h-lYKYicWNk/view?usp=sharing). <br>
+Fine-tuning Google's MediaPipe Gesture Recognizer to recognise **21 hand gestures** live from a webcam, with a demo that maps gestures to computer audio controls.
 
-## Installation
-- Clone the repository: `git clone https://github.com/AliTajikPrjacc/RealTime-Gesture-Recognition-using-Mediapipe.git`
-- Install dependencies: `pip install -r requirements.txt`
+## Key results
+- Baseline model: **83% test accuracy**
+- Two fine-tuned models: **88% test accuracy**
+- Live webcam inference with MediaPipe Tasks (`LIVE_STREAM` mode) and hand-landmark tracking
 
-## Usage
-- Run the application by running the command `py gesture_recognizer.py` in the terminal.
-- Test out with different gestures.
-- To close the application press the ESC key.<br>
+## Tech stack
+Python · MediaPipe · OpenCV · Jupyter · pycaw (audio control demo) · Spotipy
 
-**About me:** I'm Ali Usman Tajik, a software engineer focused on AI/ML and DevSecOps, based in Mardan, Pakistan. I'm open to junior full-stack, AI/ML and DevOps roles (remote worldwide, or onsite with visa sponsorship). Contact: aliktajik@gmail.com
+## Project structure
+```
+RealTime-Gesture-Recognition-using-Mediapipe/
+├── finetuning_handrecognition_model.ipynb  # training / fine-tuning notebook
+├── gesture_recognizer.py                   # live webcam recognition
+├── audio_controls.py                       # gesture-to-audio-control demo
+├── hands_landmark.py                       # rule-based landmark experiment
+├── baseline_model.task / custom_model_*.task
+└── requirements.txt
+```
 
-"# RealTime-Gesture-Recognition-using-Mediapipe" 
+## How to run
+```bash
+git clone https://github.com/AliTajikPrjacc/RealTime-Gesture-Recognition-using-Mediapipe.git
+cd RealTime-Gesture-Recognition-using-Mediapipe
+pip install -r requirements.txt
+python gesture_recognizer.py
+```
+Show gestures to the webcam; press **ESC** to close. The training dataset (a combination of two gesture datasets) is linked from the notebook.
+
+## Notes
+`hands_landmark.py` is an experimental rule-based variant using MediaPipe hand landmarks without a trained model. Keep any local API keys in a `.env` file that is never committed (see `.gitignore`).
+
+---
+
+**Author:** Ali Usman Tajik — software engineer (full-stack, AI/ML, DevSecOps), Mardan, Pakistan.  
+**Contact:** aliktajik@gmail.com · [LinkedIn](https://www.linkedin.com/in/ali-tajik-b6a3ba3aa) · [GitHub](https://github.com/AliTajikPrjacc)
